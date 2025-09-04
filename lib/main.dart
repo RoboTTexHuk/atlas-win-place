@@ -1030,26 +1030,29 @@ class AlternativeWidgetState extends State<AlternativeWidget> with WidgetsBindin
   Widget build(BuildContext context) {
 
     return MaterialApp(
-      home: SafeArea(
-        child: Scaffold(
-          backgroundColor: Colors.black,
-          body: Stack(
-            children: [
-              InAppWebView(
-                initialFile: 'assets/index.html',
-                initialSettings:  InAppWebViewSettings(
-                  javaScriptEnabled: true,
-                  supportZoom: false,
-                  disableHorizontalScroll: false,
-                  disableVerticalScroll: false,
+      home: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: SafeArea(
+          child: Scaffold(
+            backgroundColor: Colors.black,
+            body: Stack(
+              children: [
+                InAppWebView(
+                  initialFile: 'assets/index.html',
+                  initialSettings:  InAppWebViewSettings(
+                    javaScriptEnabled: true,
+                    supportZoom: false,
+                    disableHorizontalScroll: false,
+                    disableVerticalScroll: false,
+                  ),
+                  onWebViewCreated: (c) => controller = c,
+                  onLoadStart: (c, u) => setState(() => isLoading = true),
+                  onLoadStop: (c, u) async => setState(() => isLoading = false),
+                  onLoadError: (c, u, code, msg) => setState(() => isLoading = false),
                 ),
-                onWebViewCreated: (c) => controller = c,
-                onLoadStart: (c, u) => setState(() => isLoading = true),
-                onLoadStop: (c, u) async => setState(() => isLoading = false),
-                onLoadError: (c, u, code, msg) => setState(() => isLoading = false),
-              ),
-              if (isLoading) CustomLoader(),
-            ],
+                if (isLoading) CustomLoader(),
+              ],
+            ),
           ),
         ),
       ),
