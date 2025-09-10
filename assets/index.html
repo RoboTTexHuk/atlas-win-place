@@ -1,767 +1,1064 @@
 <!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
-    <meta name="x-poe-datastore-behavior" content="local_only">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Atlas win place</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <meta name="x-poe-datastore-behavior" content="local_only">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta name="x-poe-datastore-behavior" content="local_only">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Atlas win place</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <script>window.FontAwesomeConfig={autoReplaceSvg:'nest'};</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <script>window.FontAwesomeConfig={autoReplaceSvg:'nest'};</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    ::-webkit-scrollbar { display: none; }
+    body { font-family: 'Inter', sans-serif; background-color: #120F1D; color: #E0E0E0; padding-bottom: env(safe-area-inset-bottom); }
+    .gradient-btn { background-image: linear-gradient(to right, #ACFA9B, #BDAEFF); border-radius: 999px; padding: 12px 16px; font-weight: 700; font-size: clamp(14px, 4vw, 16px); border: 1px solid #2c3e57; color: #fff; -webkit-tap-highlight-color: transparent; }
+    .gradient-text { background: linear-gradient(to right, #ACFA9B, #BDAEFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .atlas-logo { font-family: 'Pacifico', cursive; }
+    .safe-padding-top { padding-top: env(safe-area-inset-top); }
+    .safe-padding-bottom { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+    .bottom-nav-safe-area { padding-bottom: env(safe-area-inset-bottom); }
+    @keyframes magic-spark { 0%{transform:scale(0);opacity:1;} 50%{transform:scale(1.5);opacity:0.8;} 100%{transform:scale(0);opacity:0;} }
+    @keyframes magic-flash { 0%{transform:rotate(0);opacity:1;} 50%{transform:rotate(180deg);opacity:0.5;} 100%{transform:rotate(360deg);opacity:0;} }
+    .magic-spark{position:absolute;width:10px;height:10px;background:radial-gradient(circle,#FFD700,#FF8C00);border-radius:50%;animation:magic-spark 1s ease-out forwards;pointer-events:none;}
+    .magic-flash{position:absolute;width:20px;height:20px;background:radial-gradient(circle,#C77DFF,#68D5FF);border-radius:50%;animation:magic-flash 1s ease-out forwards;pointer-events:none;}
+    .highlighted-section { outline: 2px solid #3F20FB; background-color: rgba(63, 32, 251, 0.1); }
+    .edit-button { position: absolute; z-index: 1000; }
+    html, body { -ms-overflow-style: none; scrollbar-width: none; }
+    #toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(28,24,43,0.95); color:#fff; border:1px solid #3b3b5a; padding:10px 14px; border-radius:9999px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:10000; }
+    #toast.show { opacity: 1; }
+    .review-img { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; }
+    @media (min-width: 768px) { .review-img { width: 120px; height: 120px; } }
+    .dot { width:8px; height:8px; border-radius:9999px; background:#444; }
+    .dot.active { background:#C77DFF; }
+    .image-wrap { position: relative; }
+    .report-overlay-btn { position: absolute; top: 10px; right: 10px; background: rgba(239,68,68,0.18); color: #fecaca; border: 1px solid rgba(239,68,68,0.35); border-radius: 9999px; padding: 8px 12px; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; backdrop-filter: blur(2px); transition: background .2s ease, transform .05s ease; z-index: 2; }
+    .report-overlay-btn:hover { background: rgba(239,68,68,0.28); }
+    .report-overlay-btn:active { transform: translateY(1px); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10050; }
+    .modal-backdrop.show { display: flex; }
+    .modal-card { width: 100%; max-width: 560px; background: #1C182B; border: 1px solid #3b3b5a; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .modal-header { padding: 16px 20px; border-bottom: 1px solid #2c2c44; display: flex; align-items: center; justify-content: space-between; }
+    .modal-body { padding: 16px 20px; }
+    .modal-footer { padding: 14px 20px; border-top: 1px solid #2c2c44; display: flex; gap: 12px; flex-wrap: wrap; }
+    .chip { padding: 8px 12px; border-radius: 9999px; border: 1px solid #3b3b5a; background: #120F1D; color: #E0E0E0; font-size: 13px; cursor: pointer; }
+    .chip.active { background: rgba(199,125,255,0.2); color: #C77DFF; border-color: #7a58a8; }
+    .input-like { background:#120F1D; border:1px solid #3b3b5a; color:#E0E0E0; border-radius: 12px; padding: 10px 12px; width:100%; }
+    .label { color:#bdbddb; font-size: 13px; margin-bottom: 6px; display:block; }
+    .eula-card { width: 100%; max-width: 680px; background: #1C182B; border: 1px solid #3b3b5a; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .eula-body { padding: 16px 20px; max-height: 70vh; overflow: auto; }
+  </style>
 
-    <style>
-        ::-webkit-scrollbar { display: none; }
-        body { font-family: 'Inter', sans-serif; background-color: #120F1D; color: #E0E0E0; padding-bottom: env(safe-area-inset-bottom); }
-        .gradient-btn { background-image: linear-gradient(to right, #ACFA9B, #BDAEFF); border-radius: 999px; padding: 12px 16px; font-weight: 700; font-size: clamp(14px, 4vw, 16px); border: 1px solid #2c3e57; color: #fff; -webkit-tap-highlight-color: transparent; }
-        .gradient-text { background: linear-gradient(to right, #ACFA9B, #BDAEFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .atlas-logo { font-family: 'Pacifico', cursive; }
-        .safe-padding-top { padding-top: env(safe-area-inset-top); }
-        .safe-padding-bottom { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
-        .bottom-nav-safe-area { padding-bottom: env(safe-area-inset-bottom); }
-
-        @keyframes magic-spark { 0%{transform:scale(0);opacity:1;} 50%{transform:scale(1.5);opacity:0.8;} 100%{transform:scale(0);opacity:0;} }
-        @keyframes magic-flash { 0%{transform:rotate(0);opacity:1;} 50%{transform:rotate(180deg);opacity:0.5;} 100%{transform:rotate(360deg);opacity:0;} }
-        .magic-spark{position:absolute;width:10px;height:10px;background:radial-gradient(circle,#FFD700,#FF8C00);border-radius:50%;animation:magic-spark 1s ease-out forwards;pointer-events:none;}
-        .magic-flash{position:absolute;width:20px;height:20px;background:radial-gradient(circle,#C77DFF,#68D5FF);border-radius:50%;animation:magic-flash 1s ease-out forwards;pointer-events:none;}
-
-        .highlighted-section { outline: 2px solid #3F20FB; background-color: rgba(63, 32, 251, 0.1); }
-        .edit-button { position: absolute; z-index: 1000; }
-        html, body { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* Toast */
-        #toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(28,24,43,0.95); color:#fff; border:1px solid #3b3b5a; padding:10px 14px; border-radius:9999px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:10000; }
-        #toast.show { opacity: 1; }
-
-        /* Reviews */
-        .review-img { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; }
-        @media (min-width: 768px) {
-          .review-img { width: 120px; height: 120px; }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "brand-dark": "#120F1D",
+            "brand-dark-2": "#1C182B",
+            "brand-purple": "#8E44AD",
+            "brand-light-green": "#A9FF68",
+            "brand-light-blue": "#68D5FF",
+            "brand-accent": "#C77DFF"
+          },
+          fontFamily: { sans: ["Inter","sans-serif"] }
         }
-        .dot { width:8px; height:8px; border-radius:9999px; background:#444; }
-        .dot.active { background:#C77DFF; }
-    </style>
+      }
+    };
+  </script>
 
-    <script>
-        tailwind.config = {
-          theme: {
-            extend: {
-              colors: {
-                "brand-dark": "#120F1D",
-                "brand-dark-2": "#1C182B",
-                "brand-purple": "#8E44AD",
-                "brand-light-green": "#A9FF68",
-                "brand-light-blue": "#68D5FF",
-                "brand-accent": "#C77DFF"
-              },
-              fontFamily: { sans: ["Inter","sans-serif"] }
-            }
-          }
-        };
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap">
-    <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap">
+  <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script>
+  <script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
 <body class="bg-brand-dark">
 <div id="app-container" class="min-h-screen w-full">
-    <!-- Header -->
-    <header id="header" class="safe-padding-top bg-brand-dark-2/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-40 px-4 py-3 border-b border-gray-700/50">
-        <div class="flex justify-center items-center">
-            <h1 class="text-2xl font-bold text-white"><span class="atlas-logo gradient-text">Atlas</span> win place</h1>
+  <!-- Header -->
+  <header id="header" class="safe-padding-top bg-brand-dark-2/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-40 px-4 py-3 border-b border-gray-700/50">
+    <div class="flex justify-center items-center">
+      <h1 class="text-2xl font-bold text-white"><span class="atlas-logo gradient-text">Atlas</span> win place</h1>
+    </div>
+  </header>
+
+  <main class="pt-20 safe-padding-bottom">
+    <!-- Guide Tab Content -->
+    <div id="guide-tab" class="tab-content p-4">
+      <div id="search-section" class="mb-4">
+        <div class="relative">
+          <input type="text" id="search-input" placeholder="Search for a Luck Spot..." class="w-full bg-brand-dark-2 border border-gray-700 rounded-full py-3 pl-10 pr-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+          <i class="fa-solid fa-search text-gray-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
         </div>
-    </header>
+      </div>
 
-    <main class="pt-20 safe-padding-bottom">
-        <!-- Guide Tab Content -->
-        <div id="guide-tab" class="tab-content p-4">
-            <div id="search-section" class="mb-4">
-                <div class="relative">
-                    <input type="text" id="search-input" placeholder="Search for a Luck Spot..." class="w-full bg-brand-dark-2 border border-gray-700 rounded-full py-3 pl-10 pr-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                    <i class="fa-solid fa-search text-gray-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                </div>
+      <div id="filters-section" class="mb-6 flex space-x-3 overflow-x-auto pb-2">
+        <button class="filter-chip active bg-brand-accent/20 text-brand-accent whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold" data-filter="high">
+          <i class="fa-solid fa-star mr-2"></i>High Luck
+        </button>
+        <button class="filter-chip bg-brand-dark-2 text-gray-300 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold" data-filter="nature">
+          <i class="fa-solid fa-tree mr-2"></i>Nature
+        </button>
+        <button class="filter-chip bg-brand-dark-2 text-gray-300 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold" data-filter="urban">
+          <i class="fa-solid fa-building mr-2"></i>Urban
+        </button>
+        <button class="filter-chip bg-brand-dark-2 text-gray-300 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold" data-filter="coastal">
+          <i class="fa-solid fa-water mr-2"></i>Coastal
+        </button>
+      </div>
+
+      <div id="luck-spots-list" class="space-y-4">
+        <!-- 1 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="1" data-cat="nature" data-luck="9.1" data-title="Whispering Falls">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/whispering_falls.png" alt="whispering falls">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Whispering Falls</h3>
+            <p class="text-sm text-gray-400 mb-2">Kyoto, Japan</p>
+            <p class="text-gray-300 text-sm mb-4">A serene waterfall said to grant clarity to those who listen closely.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
             </div>
-
-            <div id="filters-section" class="mb-6 flex space-x-3 overflow-x-auto pb-2">
-                <button class="filter-chip active bg-brand-accent/20 text-brand-accent whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold" data-filter="high">
-                    <i class="fa-solid fa-star mr-2"></i>High Luck
-                </button>
-                <button class="filter-chip bg-brand-dark-2 text-gray-300 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold" data-filter="nature">
-                    <i class="fa-solid fa-tree mr-2"></i>Nature
-                </button>
-                <button class="filter-chip bg-brand-dark-2 text-gray-300 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold" data-filter="urban">
-                    <i class="fa-solid fa-building mr-2"></i>Urban
-                </button>
-                <button class="filter-chip bg-brand-dark-2 text-gray-300 whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold" data-filter="coastal">
-                    <i class="fa-solid fa-water mr-2"></i>Coastal
-                </button>
-            </div>
-
-            <div id="luck-spots-list" class="space-y-4">
-                <!-- Все карточки оставлены без изменений -->
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="1" data-cat="nature" data-luck="9.1">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/whispering_falls.png" alt="whispering falls"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Whispering Falls</h3>
-                        <p class="text-sm text-gray-400 mb-2">Kyoto, Japan</p>
-                        <p class="text-gray-300 text-sm mb-4">A serene waterfall said to grant clarity to those who listen closely.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="2" data-cat="nature" data-luck="8.9">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/sunstone_pinnacle.jpg" alt="sunstone pinnacle"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Sunstone Pinnacle</h3>
-                        <p class="text-sm text-gray-400 mb-2">Wiltshire, UK</p>
-                        <p class="text-gray-300 text-sm mb-4">An ancient stone that hums with energy at dawn and dusk. Believed to bring fortune.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="3" data-cat="urban" data-luck="8.5">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/crystal_fountain.jpg" alt="crystal fountain"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Crystal Fountain</h3>
-                        <p class="text-sm text-gray-400 mb-2">Paris, France</p>
-                        <p class="text-gray-300 text-sm mb-4">A sparkling fountain in the heart of the city, said to bring good luck to lovers.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="4" data-cat="nature" data-luck="9.0">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/mountain_temple.jpg" alt="mountain temple"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Mountain Temple</h3>
-                        <p class="text-sm text-gray-400 mb-2">Himalayas, Nepal</p>
-                        <p class="text-gray-300 text-sm mb-4">A peaceful temple high in the mountains, where wishes are whispered to the winds.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="5" data-cat="coastal" data-luck="8.7">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/secret_cave.jpg" alt="secret cave"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Secret Cave</h3>
-                        <p class="text-sm text-gray-400 mb-2">Santorini, Greece</p>
-                        <p class="text-gray-300 text-sm mb-4">A hidden cave by the sea, where the echo of waves grants prosperity.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="6" data-cat="urban" data-luck="8.3">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/golden_bridge.jpg" alt="golden bridge"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Golden Bridge</h3>
-                        <p class="text-sm text-gray-400 mb-2">Venice, Italy</p>
-                        <p class="text-gray-300 text-sm mb-4">A historic bridge where throwing a coin brings fortune for the journey ahead.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="7" data-cat="nature" data-luck="9.2">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/whispering_falls.png" alt="mystic lake"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Mystic Lake</h3>
-                        <p class="text-sm text-gray-400 mb-2">Banff, Canada</p>
-                        <p class="text-gray-300 text-sm mb-4">A crystal-clear lake surrounded by trees, where reflections reveal future luck.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="8" data-cat="coastal" data-luck="8.6">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/sunstone_pinnacle.jpg" alt="cliffside shrine"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Cliffside Shrine</h3>
-                        <p class="text-sm text-gray-400 mb-2">Big Sur, USA</p>
-                        <p class="text-gray-300 text-sm mb-4">A shrine perched on a cliff, where the sea breeze carries lucky omens.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="9" data-cat="urban" data-luck="8.8">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/historic_plaza.jpg" alt="enchanted square"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Enchanted Square</h3>
-                        <p class="text-sm text-gray-400 mb-2">Barcelona, Spain</p>
-                        <p class="text-gray-300 text-sm mb-4">A bustling square with a fountain that grants wishes at midnight.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="10" data-cat="nature" data-luck="8.4">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/desert_oasis.jpg" alt="desert oasis"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Desert Oasis</h3>
-                        <p class="text-sm text-gray-400 mb-2">Sahara, Morocco</p>
-                        <p class="text-gray-300 text-sm mb-4">A hidden oasis in the desert, where palm trees whisper secrets of fortune.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="11" data-cat="coastal" data-luck="9.3">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/beautiful-coastal-landscape.jpg" alt="island lagoon"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Island Lagoon</h3>
-                        <p class="text-sm text-gray-400 mb-2">Bora Bora, French Polynesia</p>
-                        <p class="text-gray-300 text-sm mb-4">A tranquil lagoon surrounded by coral, where the water's glow brings joy.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="12" data-cat="urban" data-luck="8.1">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/centralpark.jpg" alt="fortune park"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Fortune Park</h3>
-                        <p class="text-sm text-gray-400 mb-2">New York, USA</p>
-                        <p class="text-gray-300 text-sm mb-4">A central park with a statue that grants wishes when touched at dawn.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="13" data-cat="nature" data-luck="8.9">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/mountain-range.jpg" alt="river bend"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">River Bend</h3>
-                        <p class="text-sm text-gray-400 mb-2">Amazon, Brazil</p>
-                        <p class="text-gray-300 text-sm mb-4">A bend in the river where the current reveals paths to success.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="14" data-cat="coastal" data-luck="8.7">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/desert_oasis.jpg" alt="sand dunes"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Sand Dunes</h3>
-                        <p class="text-sm text-gray-400 mb-2">Namibia, Africa</p>
-                        <p class="text-gray-300 text-sm mb-4">Endless dunes where writing in the sand manifests dreams.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="15" data-cat="urban" data-luck="9.1">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/historic_plaza.jpg" alt="lucky alley"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Lucky Alley</h3>
-                        <p class="text-sm text-gray-400 mb-2">Tokyo, Japan</p>
-                        <p class="text-gray-300 text-sm mb-4">A narrow alley filled with beckoning cats that attract wealth.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="16" data-cat="nature" data-luck="8.5">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="assets/glacier_valley.jpg" alt="glacier valley"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Glacier Valley</h3>
-                        <p class="text-sm text-gray-400 mb-2">Iceland</p>
-                        <p class="text-gray-300 text-sm mb-4">A valley of ice where the northern lights signal good fortune.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="17" data-cat="coastal" data-luck="9.0">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/secret_cave.jpg" alt="coral reef"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Coral Reef</h3>
-                        <p class="text-sm text-gray-400 mb-2">Great Barrier Reef, Australia</p>
-                        <p class="text-gray-300 text-sm mb-4">A vibrant reef where diving reveals treasures of luck.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="18" data-cat="urban" data-luck="8.2">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/historic_plaza.jpg" alt="historic plaza"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Historic Plaza</h3>
-                        <p class="text-sm text-gray-400 mb-2">Mexico City, Mexico</p>
-                        <p class="text-gray-300 text-sm mb-4">A historic square where ancient rituals bring prosperity.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="19" data-cat="nature" data-luck="9.4">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/centralpark.jpg" alt="ancient grove"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Ancient Grove</h3>
-                        <p class="text-sm text-gray-400 mb-2">Redwood Forest, USA</p>
-                        <p class="text-gray-300 text-sm mb-4">An ancient grove of redwoods where whispers echo with wisdom.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="20" data-cat="coastal" data-luck="8.8">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/whispering_falls.png" alt="tropical bay"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Tropical Bay</h3>
-                        <p class="text-sm text-gray-400 mb-2">Hawaii, USA</p>
-                        <p class="text-gray-300 text-sm mb-4">A bay with palm trees swaying, where the sun grants eternal luck.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="21" data-cat="urban" data-luck="8.9">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/historic_plaza.jpg" alt="tower of dreams"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Tower of Dreams</h3>
-                        <p class="text-sm text-gray-400 mb-2">Dubai, UAE</p>
-                        <p class="text-gray-300 text-sm mb-4">A towering structure where climbing stairs fulfills ambitions.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="22" data-cat="nature" data-luck="9.2">
-                    <div class="h-40 w-full overflow-hidden"><img class="w-full h-full object-cover" src="./images/mountain_temple.jpg" alt="peak of prosperity"></div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-xl text-white">Peak of Prosperity</h3>
-                        <p class="text-sm text-gray-400 mb-2">Swiss Alps, Switzerland</p>
-                        <p class="text-gray-300 text-sm mb-4">A mountain peak where the view opens doors to wealth.</p>
-                        <div class="flex justify-between items-center">
-                            <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
-                            <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-
-        <!-- Submit Tab Content -->
-        <div id="submit-tab" class="tab-content p-4 hidden">
-            <h2 class="text-2xl font-bold text-white mb-6 text-center">Share a New Luck Spot</h2>
-            <form id="submit-spot-form" class="space-y-5">
-                <input type="text" placeholder="Spot Name" required="" class="w-full bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                <input type="text" placeholder="City / Region" required="" class="w-full bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                <button type="button" class="w-full text-left bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-brand-light-blue font-semibold"><i class="fa-solid fa-location-crosshairs mr-3"></i>Prefill from current location</button>
-                <select class="w-full bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                    <option>Select Category</option>
-                    <option>Nature</option>
-                    <option>Urban</option>
-                    <option>Historical</option>
-                    <option>Coastal</option>
-                </select>
-                <div>
-                    <label class="block text-gray-400 mb-2">Luck Intensity (1-10)</label>
-                    <input type="range" min="1" max="10" value="5" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-brand-accent">
-                </div>
-                <textarea placeholder="Description" rows="4" class="w-full bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-accent"></textarea>
-                <div>
-                    <label for="photo-upload" class="w-full flex items-center justify-center p-4 border-2 border-dashed border-gray-600 rounded-lg cursor-pointer hover:bg-brand-dark-2">
-                        <div class="text-center">
-                            <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-500"></i>
-                            <p class="mt-2 text-sm text-gray-400">Upload a Photo</p>
-                        </div>
-                    </label>
-                    <input id="photo-upload" type="file" class="hidden">
-                </div>
-                <button type="submit" class="w-full gradient-btn text-brand-dark font-bold py-3 rounded-full text-lg shadow-lg hover:opacity-90 transition-opacity">Send for Review</button>
-            </form>
+        <!-- 2 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="2" data-cat="nature" data-luck="8.9" data-title="Sunstone Pinnacle">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/sunstone_pinnacle.jpg" alt="sunstone pinnacle">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Sunstone Pinnacle</h3>
+            <p class="text-sm text-gray-400 mb-2">Wiltshire, UK</p>
+            <p class="text-gray-300 text-sm mb-4">An ancient stone that hums with energy at dawn and dusk. Believed to bring fortune.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
         </div>
-
-        <!-- Analytics Tab Content -->
-        <div id="analytics-tab" class="tab-content p-4 hidden">
-            <h2 class="text-2xl font-bold text-white mb-6 text-center">Your Luck Insights</h2>
-            <div class="bg-brand-dark-2 p-4 rounded-2xl mb-6 border border-gray-800">
-                <h3 class="font-semibold text-white mb-3">Luck Impact by Region</h3>
-                <canvas id="luckImpactChart" width="400" height="200"></canvas>
+        <!-- 3 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="3" data-cat="urban" data-luck="8.5" data-title="Crystal Fountain">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/crystal_fountain.jpg" alt="crystal fountain">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Crystal Fountain</h3>
+            <p class="text-sm text-gray-400 mb-2">Paris, France</p>
+            <p class="text-gray-300 text-sm mb-4">A sparkling fountain in the heart of the city, said to bring good luck to lovers.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
             </div>
-            <div class="bg-brand-dark-2 p-4 rounded-2xl mb-6 border border-gray-800">
-                <h3 class="font-semibold text-white mb-3">Visit Trend Over Time</h3>
-                <canvas id="visitTrendChart" width="400" height="200"></canvas>
-            </div>
-            <div class="bg-brand-dark-2 p-4 rounded-2xl border border-gray-800">
-                <h3 class="font-semibold text-white mb-4">Top Luck Spots</h3>
-                <ul class="space-y-3">
-                    <li class="flex items-center justify-between"><span class="text-gray-300">Whispering Falls</span><span class="font-bold text-brand-light-green">+85%</span></li>
-                    <li class="flex items-center justify-between"><span class="text-gray-300">Sunstone Pinnacle</span><span class="font-bold text-brand-light-green">+78%</span></li>
-                    <li class="flex items-center justify-between"><span class="text-gray-300">Gilded Fountain</span><span class="font-bold text-brand-light-green">+72%</span></li>
-                </ul>
-            </div>
+          </div>
         </div>
-
-        <!-- Profile Tab Content -->
-        <div id="profile-tab" class="tab-content p-4 hidden">
-            <div class="flex flex-col items-center mb-6">
-                <div class="relative mb-3">
-                    <img id="profile-avatar" src="assets/avatar.jpg" class="w-24 h-24 rounded-full object-cover border-4 border-brand-accent">
-                    <button class="absolute bottom-0 right-0 bg-brand-light-blue text-brand-dark w-8 h-8 rounded-full flex items-center justify-center">
-                        <i class="fa-solid fa-pencil"></i>
-                    </button>
-                </div>
-                <input type="text" id="profile-name" placeholder="Enter Name" class="text-center text-white text-2xl font-bold bg-transparent border-none outline-none" value="Alexia">
-                <input type="text" id="profile-city" placeholder="Enter City" class="text-center text-gray-400 bg-transparent border-none outline-none" value="Kyoto, Japan">
-                <input type="file" id="profile-photo" accept="image/*" class="hidden">
+        <!-- 4 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="4" data-cat="nature" data-luck="9.0" data-title="Mountain Temple">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/mountain_temple.jpg" alt="mountain temple">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Mountain Temple</h3>
+            <p class="text-sm text-gray-400 mb-2">Himalayas, Nepal</p>
+            <p class="text-gray-300 text-sm mb-4">A peaceful temple high in the mountains, where wishes are whispered to the winds.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
             </div>
-
-            <div class="bg-brand-dark-2 p-4 rounded-2xl mb-6 border border-gray-800">
-                <div class="flex justify-between items-center mb-2">
-                    <h3 class="font-semibold gradient-text">Luck Rating</h3>
-                    <span class="font-bold text-2xl text-brand-light-green">88<span class="text-sm">/100</span></span>
-                </div>
-                <div class="w-full bg-gray-700 rounded-full h-2.5"><div class="bg-gradient-to-r from-brand-light-green to-brand-light-blue h-2.5 rounded-full" style="width: 88%"></div></div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4 mb-6">
-                <div class="bg-brand-dark-2 p-4 rounded-2xl text-center border border-gray-800"><p class="text-2xl font-bold text-white">12</p><p class="text-sm text-gray-400">Spots Visited</p></div>
-                <div class="bg-brand-dark-2 p-4 rounded-2xl text-center border border-gray-800"><p class="text-2xl font-bold text-white">3</p><p class="text-sm text-gray-400">Spots Submitted</p></div>
-            </div>
-
-            <div class="space-y-3">
-                <button id="btnSaveProfile" class="gradient-btn" style="flex:1;"><i class="fa-solid fa-floppy-disk"></i> &nbsp;Save Profile</button>
-                <button id="btnResetApp" class="gradient-btn" style="flex:1;"><i class="fa-solid fa-rotate-left"></i> &nbsp;Reset</button>
-            </div>
+          </div>
         </div>
-
-        <!-- Reviews Tab Content (UPDATED) -->
-        <div id="reviews-tab" class="tab-content p-4 hidden">
-            <h2 class="text-2xl font-bold text-white mb-6 text-center">Reviews</h2>
-
-            <!-- Grid (>=md): chess layout via alternating flex-row/row-reverse -->
-            <div id="reviews-grid" class="hidden md:grid md:grid-cols-2 md:gap-4">
-                <!-- 1: image left -->
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
-                    <img src="./images/testimonial_1.png" alt="reviewer 1" class="review-img border-2 border-brand-accent mr-4">
-                    <div>
-                        <p class="text-white font-semibold mb-1">“After visiting Whispering Falls, small wins started to happen more often. The app showed me nearby luck spots I never knew about.”</p>
-                        <div class="text-xs text-gray-400">Kyoto route · +12 luck</div>
-                    </div>
-                </div>
-                <!-- 2: image right -->
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center flex-row-reverse">
-                    <img src="./images/testimonial_2.png" alt="reviewer 2" class="review-img border-2 border-brand-accent ml-4">
-                    <div class="text-right">
-                        <p class="text-white font-semibold mb-1">“With Sunstone Pinnacle and Gilded Fountain I finally hit two tough goals. Routes and boosts are spot on.”</p>
-                        <div class="text-xs text-gray-400">Europe trip · +9 luck</div>
-                    </div>
-                </div>
-                <!-- 3: image left -->
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
-                    <img src="./images/testimonial_3.png" alt="reviewer 3" class="review-img border-2 border-brand-accent mr-4">
-                    <div>
-                        <p class="text-white font-semibold mb-1">“Didn’t believe it until Mystic Lake. Now I start my day by checking the High Luck filter.”</p>
-                        <div class="text-xs text-gray-400">Canada trail · +15 luck</div>
-                    </div>
-                </div>
-                <!-- пустая ячейка для выравнивания сетки -->
-                <div class="md:block hidden"></div>
+        <!-- 5 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="5" data-cat="coastal" data-luck="8.7" data-title="Secret Cave">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/secret_cave.jpg" alt="secret cave">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Secret Cave</h3>
+            <p class="text-sm text-gray-400 mb-2">Santorini, Greece</p>
+            <p class="text-gray-300 text-sm mb-4">A hidden cave by the sea, where the echo of waves grants prosperity.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
             </div>
-
-            <!-- Mobile carousel (<md) -->
-            <div id="reviews-wrap" class="md:hidden space-y-4">
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
-                    <img src="./images/testimonial_1.png" alt="reviewer 1" class="review-img border-2 border-brand-accent mr-4">
-                    <div>
-                        <p class="text-white font-semibold mb-1">“After visiting Whispering Falls, small wins started to happen more often. The app showed me nearby luck spots I never knew about.”</p>
-                        <div class="text-xs text-gray-400">Kyoto route · +12 luck</div>
-                    </div>
-                </div>
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
-                    <img src="./images/testimonial_2.png" alt="reviewer 2" class="review-img border-2 border-brand-accent mr-4">
-                    <div>
-                        <p class="text-white font-semibold mb-1">“With Sunstone Pinnacle and Gilded Fountain I finally hit two tough goals. Routes and boosts are spot on.”</p>
-                        <div class="text-xs text-gray-400">Europe trip · +9 luck</div>
-                    </div>
-                </div>
-                <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
-                    <img src="./images/testimonial_3.png" alt="reviewer 3" class="review-img border-2 border-brand-accent mr-4">
-                    <div>
-                        <p class="text-white font-semibold mb-1">“Didn’t believe it until Mystic Lake. Now I start my day by checking the High Luck filter.”</p>
-                        <div class="text-xs text-gray-400">Canada trail · +15 luck</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dots for mobile -->
-            <div class="md:hidden flex items-center justify-center space-x-2 mt-4">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-            </div>
+          </div>
         </div>
-    </main>
-
-    <!-- Bottom Navigation -->
-    <nav class="fixed bottom-0 left-0 right-0 bg-brand-dark-2/80 backdrop-blur-sm border-t border-gray-700/50 z-50 bottom-nav-safe-area">
-        <div class="flex justify-around h-20">
-            <button class="nav-btn flex flex-col items-center justify-center text-center w-full active-tab" data-tab="guide-tab">
-                <i class="fa-solid fa-compass text-2xl mb-1"></i>
-                <span class="text-xs">Guide</span>
-            </button>
-            <button class="nav-btn flex flex-col items-center justify-center text-center w-full text-gray-400" data-tab="submit-tab">
-                <i class="fa-solid fa-paper-plane text-2xl mb-1"></i>
-                <span class="text-xs">Submit</span>
-            </button>
-            <button class="nav-btn flex flex-col items-center justify-center text-center w-full text-gray-400" data-tab="analytics-tab">
-                <i class="fa-solid fa-chart-pie text-2xl mb-1"></i>
-                <span class="text-xs">Analytics</span>
-            </button>
-            <button class="nav-btn flex flex-col items-center justify-center text-center w-full text-gray-400" data-tab="profile-tab">
-                <i class="fa-solid fa-user-circle text-2xl mb-1"></i>
-                <span class="text-xs">Profile</span>
-            </button>
-            <button class="nav-btn flex flex-col items-center justify-center text-center w-full text-gray-400" data-tab="reviews-tab">
-                <i class="fa-solid fa-comments text-2xl mb-1"></i>
-                <span class="text-xs">Reviews</span>
-            </button>
+        <!-- 6 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="6" data-cat="urban" data-luck="8.3" data-title="Golden Bridge">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/golden_bridge.jpg" alt="golden bridge">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Golden Bridge</h3>
+            <p class="text-sm text-gray-400 mb-2">Venice, Italy</p>
+            <p class="text-gray-300 text-sm mb-4">A historic bridge where throwing a coin brings fortune for the journey ahead.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
         </div>
-    </nav>
+        <!-- 7 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="7" data-cat="nature" data-luck="9.2" data-title="Mystic Lake">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/whispering_falls.png" alt="mystic lake">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Mystic Lake</h3>
+            <p class="text-sm text-gray-400 mb-2">Banff, Canada</p>
+            <p class="text-gray-300 text-sm mb-4">A crystal-clear lake surrounded by trees, where reflections reveal future luck.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 8 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="8" data-cat="coastal" data-luck="8.6" data-title="Cliffside Shrine">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/sunstone_pinnacle.jpg" alt="cliffside shrine">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Cliffside Shrine</h3>
+            <p class="text-sm text-gray-400 mb-2">Big Sur, USA</p>
+            <p class="text-gray-300 text-sm mb-4">A shrine perched on a cliff, where the sea breeze carries lucky omens.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 9 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="9" data-cat="urban" data-luck="8.8" data-title="Enchanted Square">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/historic_plaza.jpg" alt="enchanted square">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Enchanted Square</h3>
+            <p class="text-sm text-gray-400 mb-2">Barcelona, Spain</p>
+            <p class="text-gray-300 text-sm mb-4">A bustling square with a fountain that grants wishes at midnight.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 10 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="10" data-cat="nature" data-luck="8.4" data-title="Desert Oasis">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/desert_oasis.jpg" alt="desert oasis">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Desert Oasis</h3>
+            <p class="text-sm text-gray-400 mb-2">Sahara, Morocco</p>
+            <p class="text-gray-300 text-sm mb-4">A hidden oasis in the desert, where palm trees whisper secrets of fortune.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 11 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="11" data-cat="coastal" data-luck="9.3" data-title="Island Lagoon">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/beautiful-coastal-landscape.jpg" alt="island lagoon">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Island Lagoon</h3>
+            <p class="text-sm text-gray-400 mb-2">Bora Bora, French Polynesia</p>
+            <p class="text-gray-300 text-sm mb-4">A tranquil lagoon surrounded by coral, where the water's glow brings joy.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 12 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="12" data-cat="urban" data-luck="8.1" data-title="Fortune Park">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/centralpark.jpg" alt="fortune park">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Fortune Park</h3>
+            <p class="text-sm text-gray-400 mb-2">New York, USA</p>
+            <p class="text-gray-300 text-sm mb-4">A central park with a statue that grants wishes when touched at dawn.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 13 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="13" data-cat="nature" data-luck="8.9" data-title="River Bend">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/mountain-range.jpg" alt="river bend">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">River Bend</h3>
+            <p class="text-sm text-gray-400 mb-2">Amazon, Brazil</p>
+            <p class="text-gray-300 text-sm mb-4">A bend in the river where the current reveals paths to success.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 14 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="14" data-cat="coastal" data-luck="8.7" data-title="Sand Dunes">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/desert_oasis.jpg" alt="sand dunes">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Sand Dunes</h3>
+            <p class="text-sm text-gray-400 mb-2">Namibia, Africa</p>
+            <p class="text-gray-300 text-sm mb-4">Endless dunes where writing in the sand manifests dreams.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 15 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="15" data-cat="urban" data-luck="9.1" data-title="Lucky Alley">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/historic_plaza.jpg" alt="lucky alley">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Lucky Alley</h3>
+            <p class="text-sm text-gray-400 mb-2">Tokyo, Japan</p>
+            <p class="text-gray-300 text-sm mb-4">A narrow alley filled with beckoning cats that attract wealth.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 16 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="16" data-cat="nature" data-luck="8.5" data-title="Glacier Valley">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="assets/glacier_valley.jpg" alt="glacier valley">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Glacier Valley</h3>
+            <p class="text-sm text-gray-400 mb-2">Iceland</p>
+            <p class="text-gray-300 text-sm mb-4">A valley of ice where the northern lights signal good fortune.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 17 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="17" data-cat="coastal" data-luck="9.0" data-title="Coral Reef">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/secret_cave.jpg" alt="coral reef">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Coral Reef</h3>
+            <p class="text-sm text-gray-400 mb-2">Great Barrier Reef, Australia</p>
+            <p class="text-gray-300 text-sm mb-4">A vibrant reef where diving reveals treasures of luck.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 18 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="18" data-cat="urban" data-luck="8.2" data-title="Historic Plaza">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/historic_plaza.jpg" alt="historic plaza">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Historic Plaza</h3>
+            <p class="text-sm text-gray-400 mb-2">Mexico City, Mexico</p>
+            <p class="text-gray-300 text-sm mb-4">A historic square where ancient rituals bring prosperity.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 19 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="19" data-cat="nature" data-luck="9.4" data-title="Ancient Grove">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/centralpark.jpg" alt="ancient grove">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Ancient Grove</h3>
+            <p class="text-sm text-gray-400 mb-2">Redwood Forest, USA</p>
+            <p class="text-gray-300 text-sm mb-4">An ancient grove of redwoods where whispers echo with wisdom.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 20 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="20" data-cat="coastal" data-luck="8.8" data-title="Tropical Bay">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/whispering_falls.png" alt="tropical bay">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Tropical Bay</h3>
+            <p class="text-sm text-gray-400 mb-2">Hawaii, USA</p>
+            <p class="text-gray-300 text-sm mb-4">A bay with palm trees swaying, where the sun grants eternal luck.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 21 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="21" data-cat="urban" data-luck="8.9" data-title="Tower of Dreams">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/historic_plaza.jpg" alt="tower of dreams">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Tower of Dreams</h3>
+            <p class="text-sm text-gray-400 mb-2">Dubai, UAE</p>
+            <p class="text-gray-300 text-sm mb-4">A towering structure where climbing stairs fulfills ambitions.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn gradient-btn text-sm font-semibold py-2 px-4 rounded-full transition-colors" style="background: linear-gradient(to right, #ACFA9B, #BDAEFF); color: white;"><i class="fa-solid fa-check mr-2"></i>Mark as Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+        <!-- 22 -->
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 spot-card" data-id="22" data-cat="nature" data-luck="9.2" data-title="Peak of Prosperity">
+          <div class="h-40 w-full overflow-hidden image-wrap">
+            <img class="w-full h-full object-cover" src="./images/mountain_temple.jpg" alt="peak of prosperity">
+            <button class="report-btn report-overlay-btn"><i class="fa-solid fa-flag"></i><span>Report</span></button>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-xl text-white">Peak of Prosperity</h3>
+            <p class="text-sm text-gray-400 mb-2">Swiss Alps, Switzerland</p>
+            <p class="text-gray-300 text-sm mb-4">A mountain peak where the view opens doors to wealth.</p>
+            <div class="flex justify-between items-center">
+              <button class="visit-btn text-sm font-semibold text-gray-500 py-2 px-4 rounded-full bg-gray-700/50 cursor-not-allowed" disabled=""><i class="fa-solid fa-check-double mr-2"></i>Visited</button>
+              <button class="boost-btn text-sm font-semibold text-brand-light-blue py-2 px-4 rounded-full bg-brand-light-blue/10 hover:bg-brand-light-blue/20 transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Boost Luck</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Tab Content -->
+    <div id="submit-tab" class="tab-content p-4 hidden">
+      <h2 class="text-2xl font-bold text-white mb-6 text-center">Share a New Luck Spot</h2>
+      <form id="submit-spot-form" class="space-y-5">
+        <input type="text" placeholder="Spot Name" required="" class="w-full bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+        <input type="text" placeholder="City / Region" required="" class="w-full bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-accent">
+        <button type="button" class="w-full text-left bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-brand-light-blue font-semibold"><i class="fa-solid fa-location-crosshairs mr-3"></i>Prefill from current location</button>
+        <select class="w-full bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent">
+          <option>Select Category</option>
+          <option>Nature</option>
+          <option>Urban</option>
+          <option>Historical</option>
+          <option>Coastal</option>
+        </select>
+        <div>
+          <label class="block text-gray-400 mb-2">Luck Intensity (1-10)</label>
+          <input type="range" min="1" max="10" value="5" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-brand-accent">
+        </div>
+        <textarea placeholder="Description" rows="4" class="w-full bg-brand-dark-2 border border-gray-700 rounded-lg p-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-accent"></textarea>
+        <div>
+          <label for="photo-upload" class="w-full flex items-center justify-center p-4 border-2 border-dashed border-gray-600 rounded-lg cursor-pointer hover:bg-brand-dark-2">
+            <div class="text-center">
+              <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-500"></i>
+              <p class="mt-2 text-sm text-gray-400">Upload a Photo</p>
+            </div>
+          </label>
+          <input id="photo-upload" type="file" class="hidden">
+        </div>
+        <button type="submit" class="w-full gradient-btn text-brand-dark font-bold py-3 rounded-full text-lg shadow-lg hover:opacity-90 transition-opacity">Send for Review</button>
+      </form>
+    </div>
+
+    <!-- Analytics Tab Content -->
+    <div id="analytics-tab" class="tab-content p-4 hidden">
+      <h2 class="text-2xl font-bold text-white mb-6 text-center">Your Luck Insights</h2>
+      <div class="bg-brand-dark-2 p-4 rounded-2xl mb-6 border border-gray-800">
+        <h3 class="font-semibold text-white mb-3">Luck Impact by Region</h3>
+        <canvas id="luckImpactChart" width="400" height="200"></canvas>
+      </div>
+      <div class="bg-brand-dark-2 p-4 rounded-2xl mb-6 border border-gray-800">
+        <h3 class="font-semibold text-white mb-3">Visit Trend Over Time</h3>
+        <canvas id="visitTrendChart" width="400" height="200"></canvas>
+      </div>
+      <div class="bg-brand-dark-2 p-4 rounded-2xl border border-gray-800">
+        <h3 class="font-semibold text-white mb-4">Top Luck Spots</h3>
+        <ul class="space-y-3">
+          <li class="flex items-center justify-between"><span class="text-gray-300">Whispering Falls</span><span class="font-bold text-brand-light-green">+85%</span></li>
+          <li class="flex items-center justify-between"><span class="text-gray-300">Sunstone Pinnacle</span><span class="font-bold text-brand-light-green">+78%</span></li>
+          <li class="flex items-center justify-between"><span class="text-gray-300">Gilded Fountain</span><span class="font-bold text-brand-light-green">+72%</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Profile Tab Content -->
+    <div id="profile-tab" class="tab-content p-4 hidden">
+      <div class="flex flex-col items-center mb-6">
+        <div class="relative mb-3">
+          <img id="profile-avatar" src="assets/avatar.jpg" class="w-24 h-24 rounded-full object-cover border-4 border-brand-accent">
+          <button class="absolute bottom-0 right-0 bg-brand-light-blue text-brand-dark w-8 h-8 rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-pencil"></i>
+          </button>
+        </div>
+        <input type="text" id="profile-name" placeholder="Enter Name" class="text-center text-white text-2xl font-bold bg-transparent border-none outline-none" value="Alexia">
+        <input type="text" id="profile-city" placeholder="Enter City" class="text-center text-gray-400 bg-transparent border-none outline-none" value="Kyoto, Japan">
+        <input type="file" id="profile-photo" accept="image/*" class="hidden">
+      </div>
+
+      <div class="bg-brand-dark-2 p-4 rounded-2xl mb-6 border border-gray-800">
+        <div class="flex justify-between items-center mb-2">
+          <h3 class="font-semibold gradient-text">Luck Rating</h3>
+          <span class="font-bold text-2xl text-brand-light-green">88<span class="text-sm">/100</span></span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5"><div class="bg-gradient-to-r from-brand-light-green to-brand-light-blue h-2.5 rounded-full" style="width: 88%"></div></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div class="bg-brand-dark-2 p-4 rounded-2xl text-center border border-gray-800"><p class="text-2xl font-bold text-white">12</p><p class="text-sm text-gray-400">Spots Visited</p></div>
+        <div class="bg-brand-dark-2 p-4 rounded-2xl text-center border border-gray-800"><p class="text-2xl font-bold text-white">3</p><p class="text-sm text-gray-400">Spots Submitted</p></div>
+      </div>
+
+      <div class="space-y-3">
+        <button id="btnSaveProfile" class="gradient-btn" style="flex:1;"><i class="fa-solid fa-floppy-disk"></i> &nbsp;Save Profile</button>
+        <button id="btnResetApp" class="gradient-btn" style="flex:1;"><i class="fa-solid fa-rotate-left"></i> &nbsp;Reset</button>
+      </div>
+    </div>
+
+    <!-- Reviews Tab Content -->
+    <div id="reviews-tab" class="tab-content p-4 hidden">
+      <h2 class="text-2xl font-bold text-white mb-6 text-center">Reviews</h2>
+
+      <div id="reviews-grid" class="hidden md:grid md:grid-cols-2 md:gap-4">
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
+          <img src="./images/testimonial_1.png" alt="reviewer 1" class="review-img border-2 border-brand-accent mr-4">
+          <div>
+            <p class="text-white font-semibold mb-1">“After visiting Whispering Falls, small wins started to happen more often. The app showed me nearby luck spots I never knew about.”</p>
+            <div class="text-xs text-gray-400">Kyoto route · +12 luck</div>
+          </div>
+        </div>
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center flex-row-reverse">
+          <img src="./images/testimonial_2.png" alt="reviewer 2" class="review-img border-2 border-brand-accent ml-4">
+          <div class="text-right">
+            <p class="text-white font-semibold mb-1">“With Sunstone Pinnacle and Gilded Fountain I finally hit two tough goals. Routes and boosts are spot on.”</p>
+            <div class="text-xs text-gray-400">Europe trip · +9 luck</div>
+          </div>
+        </div>
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
+          <img src="./images/testimonial_3.png" alt="reviewer 3" class="review-img border-2 border-brand-accent mr-4">
+          <div>
+            <p class="text-white font-semibold mb-1">“Didn’t believe it until Mystic Lake. Now I start my day by checking the High Luck filter.”</p>
+            <div class="text-xs text-gray-400">Canada trail · +15 luck</div>
+          </div>
+        </div>
+        <div class="md:block hidden"></div>
+      </div>
+
+      <div id="reviews-wrap" class="md:hidden space-y-4">
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
+          <img src="./images/testimonial_1.png" alt="reviewer 1" class="review-img border-2 border-brand-accent mr-4">
+          <div>
+            <p class="text-white font-semibold mb-1">“After visiting Whispering Falls, small wins started to happen more often. The app showed me nearby luck spots I never knew about.”</p>
+            <div class="text-xs text-gray-400">Kyoto route · +12 luck</div>
+          </div>
+        </div>
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
+          <img src="./images/testimonial_2.png" alt="reviewer 2" class="review-img border-2 border-brand-accent mr-4">
+          <div>
+            <p class="text-white font-semibold mb-1">“With Sunstone Pinnacle and Gilded Fountain I finally hit two tough goals. Routes and boosts are spot on.”</p>
+            <div class="text-xs text-gray-400">Europe trip · +9 luck</div>
+          </div>
+        </div>
+        <div class="bg-brand-dark-2 rounded-2xl overflow-hidden shadow-lg border border-gray-800 p-4 flex items-center">
+          <img src="./images/testimonial_3.png" alt="reviewer 3" class="review-img border-2 border-brand-accent mr-4">
+          <div>
+            <p class="text-white font-semibold mb-1">“Didn’t believe it until Mystic Lake. Now I start my day by checking the High Luck filter.”</p>
+            <div class="text-xs text-gray-400">Canada trail · +15 luck</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:hidden flex items-center justify-center space-x-2 mt-4">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-brand-dark-2/80 backdrop-blur-sm border-t border-gray-700/50 z-50 bottom-nav-safe-area">
+    <div class="flex justify-around h-20">
+      <button class="nav-btn flex flex-col items-center justify-center text-center w-full active-tab" data-tab="guide-tab">
+        <i class="fa-solid fa-compass text-2xl mb-1"></i>
+        <span class="text-xs">Guide</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center text-center w-full text-gray-400" data-tab="submit-tab">
+        <i class="fa-solid fa-paper-plane text-2xl mb-1"></i>
+        <span class="text-xs">Submit</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center text-center w-full text-gray-400" data-tab="analytics-tab">
+        <i class="fa-solid fa-chart-pie text-2xl mb-1"></i>
+        <span class="text-xs">Analytics</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center text-center w-full text-gray-400" data-tab="profile-tab">
+        <i class="fa-solid fa-user-circle text-2xl mb-1"></i>
+        <span class="text-xs">Profile</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center justify-center text-center w-full text-gray-400" data-tab="reviews-tab">
+        <i class="fa-solid fa-comments text-2xl mb-1"></i>
+        <span class="text-xs">Reviews</span>
+      </button>
+    </div>
+  </nav>
 </div>
 
+<!-- Toast -->
 <div id="toast"></div>
 
+<!-- Report Modal -->
+<div id="report-modal" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="text-white font-semibold text-lg"><i class="fa-solid fa-flag text-red-400 mr-2"></i>Report Content</h3>
+    </div>
+    <div class="modal-body">
+      <p id="report-spot-title" class="text-sm text-gray-300 mb-4"></p>
+      <label class="label">Select a reason</label>
+      <div id="report-categories" class="flex flex-wrap gap-2 mb-4">
+        <button type="button" class="chip" data-value="Harassment or hate speech">Harassment or hate speech</button>
+        <button type="button" class="chip" data-value="Violence or graphic content">Violence or graphic content</button>
+        <button type="button" class="chip" data-value="Sexually explicit content">Sexually explicit content</button>
+        <button type="button" class="chip" data-value="Spam or scam">Spam or scam</button>
+        <button type="button" class="chip" data-value="Illegal activities">Illegal activities</button>
+        <button type="button" class="chip" data-value="Other">Other</button>
+      </div>
+      <label class="label">Describe the issue (optional)</label>
+      <textarea id="report-description" rows="4" class="input-like" placeholder="Add any details that help us review this quickly..."></textarea>
+      <div class="grid md:grid-cols-2 gap-3 mt-4">
+        <div>
+          <label class="label">Your email (optional)</label>
+          <input id="report-email" type="email" class="input-like" placeholder="name@example.com">
+        </div>
+        <div>
+          <label class="label">Screenshot URL (optional)</label>
+          <input id="report-screenshot" type="url" class="input-like" placeholder="https://">
+        </div>
+      </div>
+      <div class="mt-4 flex items-start gap-2">
+        <input id="report-ack" type="checkbox" class="mt-1">
+        <label for="report-ack" class="text-sm text-gray-300">
+          I acknowledge this app has a zero-tolerance policy for objectionable content and abusive users, and this report is made in good faith.
+        </label>
+      </div>
+      <div id="report-error" class="text-red-400 text-sm mt-3 hidden"></div>
+    </div>
+    <div class="modal-footer">
+      <button id="report-cancel" class="w-full md:w-auto px-4 py-2 rounded-full border border-gray-600 text-gray-200 hover:bg-gray-700/40">Cancel</button>
+      <button id="report-submit" class="w-full md:w-auto gradient-btn font-bold">Submit Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- EULA Modal (no close icon, no decline) -->
+<div id="eula-modal" class="modal-backdrop" aria-hidden="true">
+  <div class="eula-card">
+    <div class="modal-header">
+      <h3 class="text-white font-semibold text-lg"><i class="fa-solid fa-file-signature text-brand-accent mr-2"></i>End User License Agreement (EULA)</h3>
+    </div>
+    <div class="eula-body">
+      <h4 class="text-xl font-bold mb-3">Terms of Use (EULA)</h4>
+      <p class="text-gray-300 mb-3">
+        1. Acceptance of Terms<br>
+        By using this application, you acknowledge that you have read, understood, and agree to be bound by this End User License Agreement (EULA).
+        If you do not agree, you may not use the application.
+      </p>
+      <p class="text-gray-300 mb-3">
+        2. Zero Tolerance for Objectionable Content and Abusive Users<br>
+        This app enforces a zero-tolerance policy for:
+        <br>- harassment, threats, hate speech, or bullying;
+        <br>- violent, sexually explicit, shocking, or discriminatory content;
+        <br>- spam, fraud, or attempts to circumvent moderation.
+        <br>Violations may result in content removal and/or access restrictions or account bans without prior notice.
+      </p>
+      <p class="text-gray-300 mb-3">
+        3. User Conduct<br>
+        You agree to comply with applicable laws and regulations, respect other users, and refrain from actions that may cause harm or disrupt the service.
+      </p>
+      <p class="text-gray-300 mb-3">
+        4. Content and Moderation<br>
+        We reserve the right to remove content and restrict access in case of policy violations and to report information to competent authorities when required by law.
+      </p>
+      <p class="text-gray-300 mb-3">
+        5. Limitation of Liability<br>
+        The app is provided “as is.” The developer is not liable for indirect damages arising from the use or inability to use the app.
+      </p>
+      <p class="text-gray-300 mb-3">
+        6. Changes to Terms<br>
+        These terms may be updated periodically. Continuing to use the app after an update constitutes acceptance of the revised terms.
+      </p>
+      <p class="text-gray-300 mb-4">
+        7. Contact<br>
+        For questions or to report objectionable content or abusive users, contact: support@example.com.
+      </p>
+      <div class="flex items-start gap-3 mt-2">
+        <input id="eula-ack" type="checkbox" class="mt-1">
+        <label for="eula-ack" class="text-sm text-gray-300">
+          I have read and accept the EULA, including the zero-tolerance policy for objectionable content and abusive behavior.
+        </label>
+      </div>
+      <div id="eula-error" class="text-red-400 text-sm mt-3 hidden"></div>
+    </div>
+    <div class="modal-footer">
+      <button id="eula-accept" class="w-full md:w-auto gradient-btn font-bold">Accept</button>
+    </div>
+  </div>
+</div>
+
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Toast helper
-      const toastEl = document.getElementById('toast');
-      function toast(msg) {
-        console.log(msg);
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastEl._t);
-        toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 1200);
+  document.addEventListener('DOMContentLoaded', function() {
+    // Toast
+    const toastEl = document.getElementById('toast');
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 1400);
+    }
+
+    // Tabs
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    navButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        tabContents.forEach(tab => tab.classList.add('hidden'));
+        navButtons.forEach(btn => { btn.classList.remove('active-tab'); btn.classList.add('text-gray-400'); });
+        button.classList.add('active-tab'); button.classList.remove('text-gray-400');
+        const tabId = button.getAttribute('data-tab');
+        document.getElementById(tabId).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tabId === 'analytics-tab') drawCharts();
+      }, { passive: true });
+    });
+
+    // Reviews mobile carousel
+    const reviewBlocks = Array.from(document.querySelectorAll('#reviews-wrap > div'));
+    const dots = Array.from(document.querySelectorAll('#reviews-tab .dot'));
+    function showReview(i){
+      reviewBlocks.forEach((b,idx)=>{ b.style.display = (idx===i)?'flex':'none'; });
+      dots.forEach((d,idx)=>{ d.classList.toggle('active', idx===i); });
+    }
+    if (reviewBlocks.length) {
+      showReview(0);
+      dots.forEach((d,idx)=> d.addEventListener('click', ()=> showReview(idx)));
+    }
+
+    // Storage helper
+    const store = {
+      get: (key, def) => { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch(e){ return store.memory[key] ?? def; } },
+      set: (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){ store.memory[key]=val; } },
+      memory: {}
+    };
+
+    // GUIDE logic
+    const searchInput = document.getElementById('search-input');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const spotCards = document.querySelectorAll('.spot-card');
+    let visits = store.get('visits', []);
+    let profile = store.get('profile', { luckRating: 42, visitedCount: 0 });
+
+    spotCards.forEach(card => {
+      const id = card.dataset.id;
+      const visitBtn = card.querySelector('.visit-btn');
+      if (visits.includes(id) || (Math.random() > 0.6 && id !== '1')) {
+        if (!visits.includes(id)) visits.push(id);
+        visitBtn.textContent = 'Visited';
+        visitBtn.disabled = true;
+        visitBtn.classList.add('cursor-not-allowed','bg-gray-700/50','text-gray-500');
+        visitBtn.classList.remove('gradient-btn');
       }
+    });
+    store.set('visits', visits);
 
-      // Tabs
-      const navButtons = document.querySelectorAll('.nav-btn');
-      const tabContents = document.querySelectorAll('.tab-content');
-
-      navButtons.forEach(button => {
-        button.addEventListener('click', (e) => {
-          e.preventDefault();
-          tabContents.forEach(tab => tab.classList.add('hidden'));
-          navButtons.forEach(btn => { btn.classList.remove('active-tab'); btn.classList.add('text-gray-400'); });
-          button.classList.add('active-tab'); button.classList.remove('text-gray-400');
-          const tabId = button.getAttribute('data-tab');
-          document.getElementById(tabId).classList.remove('hidden');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          if (tabId === 'analytics-tab') drawCharts();
-        }, { passive: true });
-      });
-
-      // Reviews mobile carousel
-      const reviewBlocks = Array.from(document.querySelectorAll('#reviews-wrap > div'));
-      const dots = Array.from(document.querySelectorAll('#reviews-tab .dot'));
-      function showReview(i){
-        reviewBlocks.forEach((b,idx)=>{ b.style.display = (idx===i)?'flex':'none'; });
-        dots.forEach((d,idx)=>{ d.classList.toggle('active', idx===i); });
-      }
-      if (reviewBlocks.length) {
-        showReview(0);
-        dots.forEach((d,idx)=> d.addEventListener('click', ()=> showReview(idx)));
-      }
-
-      // GUIDE functionality
-      const searchInput = document.getElementById('search-input');
-      const filterChips = document.querySelectorAll('.filter-chip');
-      const spotCards = document.querySelectorAll('.spot-card');
-      let visits = [];
-      let profile = { luckRating: 42, visitedCount: 0 };
-
-      // Storage fallback
-      const store = {
-        get: (key, def) => { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch(e){ console.warn('localStorage get', key, e); return store.memory[key] ?? def; } },
-        set: (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){ console.warn('localStorage set', key, e); store.memory[key]=val; } },
-        memory: {}
-      };
-
-      visits = store.get('visits', []);
-      profile = store.get('profile', profile);
-
-      // Restore visited
+    function filterSpots() {
+      const query = searchInput.value.toLowerCase();
+      const activeFilter = (document.querySelector('.filter-chip.active') || {dataset:{filter:'high'}}).dataset.filter;
       spotCards.forEach(card => {
-        const id = card.dataset.id;
-        const visitBtn = card.querySelector('.visit-btn');
-        if (visits.includes(id) || (Math.random() > 0.6 && id !== '1')) {
+        const text = card.textContent.toLowerCase();
+        const cat = card.dataset.cat;
+        const luck = parseFloat(card.dataset.luck);
+        let show = true;
+        if (query && !text.includes(query)) show = false;
+        if (activeFilter === 'high' && luck < 8.5) show = false;
+        if (activeFilter !== 'high' && cat !== activeFilter) show = false;
+        card.style.display = show ? 'block' : 'none';
+      });
+    }
+    searchInput.addEventListener('input', filterSpots);
+    filterChips.forEach(chip => chip.addEventListener('click', (e)=>{
+      e.preventDefault();
+      filterChips.forEach(c=>c.classList.remove('active','bg-brand-accent/20','text-brand-accent'));
+      chip.classList.add('active','bg-brand-accent/20','text-brand-accent');
+      filterSpots();
+    }));
+
+    // Visit/Boost/Report
+    spotCards.forEach(card => {
+      const visitBtn = card.querySelector('.visit-btn');
+      const boostBtn = card.querySelector('.boost-btn');
+      const reportBtn = card.querySelector('.report-btn');
+      const id = card.dataset.id;
+
+      if (visitBtn) visitBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!visitBtn.disabled) {
           if (!visits.includes(id)) visits.push(id);
+          store.set('visits', visits);
           visitBtn.textContent = 'Visited';
           visitBtn.disabled = true;
           visitBtn.classList.add('cursor-not-allowed','bg-gray-700/50','text-gray-500');
           visitBtn.classList.remove('gradient-btn');
-        }
-      });
-      store.set('visits', visits);
-
-      // Search & filters
-      function filterSpots() {
-        const query = searchInput.value.toLowerCase();
-        const activeFilter = (document.querySelector('.filter-chip.active') || {dataset:{filter:'high'}}).dataset.filter;
-        spotCards.forEach(card => {
-          const text = card.textContent.toLowerCase();
-          const cat = card.dataset.cat;
-          const luck = parseFloat(card.dataset.luck);
-          let show = true;
-          if (query && !text.includes(query)) show = false;
-          if (activeFilter === 'high' && luck < 8.5) show = false;
-          if (activeFilter !== 'high' && cat !== activeFilter) show = false;
-          card.style.display = show ? 'block' : 'none';
-        });
-      }
-      searchInput.addEventListener('input', filterSpots);
-      filterChips.forEach(chip => chip.addEventListener('click', (e)=>{ e.preventDefault(); filterChips.forEach(c=>c.classList.remove('active','bg-brand-accent/20','text-brand-accent')); chip.classList.add('active','bg-brand-accent/20','text-brand-accent'); filterSpots(); }));
-
-      // Visit/Boost
-      spotCards.forEach(card => {
-        const visitBtn = card.querySelector('.visit-btn');
-        const boostBtn = card.querySelector('.boost-btn');
-        const id = card.dataset.id;
-
-        if (visitBtn) visitBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          if (!visitBtn.disabled) {
-            if (!visits.includes(id)) visits.push(id);
-            store.set('visits', visits);
-            visitBtn.textContent = 'Visited';
-            visitBtn.disabled = true;
-            visitBtn.classList.add('cursor-not-allowed','bg-gray-700/50','text-gray-500');
-            visitBtn.classList.remove('gradient-btn');
-            profile.visitedCount = (profile.visitedCount||0)+1;
-            profile.luckRating = Math.min(100,(profile.luckRating||0)+5);
-            store.set('profile', profile);
-            toast('Visit logged!');
-          }
-        });
-
-        if (boostBtn) boostBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          profile.luckRating = Math.min(100,(profile.luckRating||0)+1);
+          profile.visitedCount = (profile.visitedCount||0)+1;
+          profile.luckRating = Math.min(100,(profile.luckRating||0)+5);
           store.set('profile', profile);
-          toast('Luck boosted!');
-          const cardEl = boostBtn.closest('.spot-card');
-          if (cardEl) {
-            for (let i=0;i<5;i++){ const s=document.createElement('div'); s.className='magic-spark'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%'; cardEl.appendChild(s); setTimeout(()=>s.remove(),1000); }
-            for (let i=0;i<3;i++){ const f=document.createElement('div'); f.className='magic-flash'; f.style.left=Math.random()*100+'%'; f.style.top=Math.random()*100+'%'; cardEl.appendChild(f); setTimeout(()=>f.remove(),1000); }
-          }
-        });
-      });
-
-      // Profile
-      const profileNameInput = document.getElementById('profile-name');
-      const profileCityInput = document.getElementById('profile-city');
-      const profilePhotoInput = document.getElementById('profile-photo');
-      const profileAvatar = document.getElementById('profile-avatar');
-      const btnSaveProfile = document.getElementById('btnSaveProfile');
-      const btnResetApp = document.getElementById('btnResetApp');
-
-      const storedProfile = store.get('profile', {});
-      if (storedProfile.name) profileNameInput.value = storedProfile.name;
-      if (storedProfile.city) profileCityInput.value = storedProfile.city;
-      if (storedProfile.avatar) profileAvatar.src = storedProfile.avatar;
-      if (storedProfile.luckRating) profile.luckRating = storedProfile.luckRating;
-      if (storedProfile.visitedCount) profile.visitedCount = storedProfile.visitedCount;
-
-      btnSaveProfile.addEventListener('click', (e)=> {
-        e.preventDefault();
-        store.set('profile', {
-          name: profileNameInput.value,
-          city: profileCityInput.value,
-          avatar: profileAvatar.src,
-          luckRating: profile.luckRating,
-          visitedCount: profile.visitedCount
-        });
-        toast('Profile saved!');
-      });
-
-      btnResetApp.addEventListener('click', (e)=> {
-        e.preventDefault();
-        localStorage.clear();
-        toast('App data cleared');
-        setTimeout(()=>location.reload(), 400);
-      });
-
-      profileAvatar.addEventListener('click', (e)=> { e.preventDefault(); profilePhotoInput.click(); });
-      profilePhotoInput.addEventListener('change', (e)=> {
-        const file = e.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (ev)=> { profileAvatar.src = ev.target.result; };
-          reader.readAsDataURL(file);
+          toast('Visit logged!');
         }
       });
 
-      // Charts
-      let luckChart, visitChart;
-      function drawCharts() {
-        if (luckChart || visitChart) return;
+      if (boostBtn) boostBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        profile.luckRating = Math.min(100,(profile.luckRating||0)+1);
+        store.set('profile', profile);
+        toast('Luck boosted!');
+        const cardEl = boostBtn.closest('.spot-card');
+        if (cardEl) {
+          for (let i=0;i<5;i++){ const s=document.createElement('div'); s.className='magic-spark'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%'; cardEl.appendChild(s); setTimeout(()=>s.remove(),1000); }
+          for (let i=0;i<3;i++){ const f=document.createElement('div'); f.className='magic-flash'; f.style.left=Math.random()*100+'%'; f.style.top=Math.random()*100+'%'; cardEl.appendChild(f); setTimeout(()=>f.remove(),1000); }
+        }
+      });
 
-        const luckCtx = document.getElementById('luckImpactChart').getContext('2d');
-        luckChart = new Chart(luckCtx, {
-          type: 'bar',
-          data: { labels: ['Kyoto','Wiltshire','Paris','Himalayas'], datasets: [{ label:'Luck Impact', data:[85,78,72,90], backgroundColor:['#A9FF68','#68D5FF','#C77DFF','#A9FF68'] }] },
-          options: { responsive:true, plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true, grid:{color:'#333'}, ticks:{color:'#E0E0E0'}}, x:{grid:{color:'#333'}, ticks:{color:'#E0E0E0'}} } }
+      if (reportBtn) reportBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openReportModal({
+          spotId: card.dataset.id,
+          spotTitle: card.dataset.title || card.querySelector('h3')?.textContent?.trim() || 'This spot'
         });
+      });
+    });
 
-        const visitCtx = document.getElementById('visitTrendChart').getContext('2d');
-        visitChart = new Chart(visitCtx, {
-          type: 'line',
-          data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label:'Visits', data:[10,15,12,20,18,25], borderColor:'#68D5FF', backgroundColor:'rgba(104,213,255,0.2)', tension:0.4 }] },
-          options: { responsive:true, plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true, grid:{color:'#333'}, ticks:{color:'#E0E0E0'}}, x:{grid:{color:'#333'}, ticks:{color:'#E0E0E0'}} } }
-        });
+    // Profile
+    const profileNameInput = document.getElementById('profile-name');
+    const profileCityInput = document.getElementById('profile-city');
+    const profilePhotoInput = document.getElementById('profile-photo');
+    const profileAvatar = document.getElementById('profile-avatar');
+    const btnSaveProfile = document.getElementById('btnSaveProfile');
+    const btnResetApp = document.getElementById('btnResetApp');
+
+    const storedProfile = store.get('profile', {});
+    if (storedProfile.name) profileNameInput.value = storedProfile.name;
+    if (storedProfile.city) profileCityInput.value = storedProfile.city;
+    if (storedProfile.avatar) profileAvatar.src = storedProfile.avatar;
+    if (storedProfile.luckRating) profile.luckRating = storedProfile.luckRating;
+    if (storedProfile.visitedCount) profile.visitedCount = storedProfile.visitedCount;
+
+    btnSaveProfile.addEventListener('click', (e)=> {
+      e.preventDefault();
+      store.set('profile', {
+        name: profileNameInput.value,
+        city: profileCityInput.value,
+        avatar: profileAvatar.src,
+        luckRating: profile.luckRating,
+        visitedCount: profile.visitedCount
+      });
+      toast('Profile saved!');
+    });
+
+    btnResetApp.addEventListener('click', (e)=> {
+      e.preventDefault();
+      localStorage.clear();
+      toast('App data cleared');
+      setTimeout(()=>location.reload(), 400);
+    });
+
+    profileAvatar.addEventListener('click', (e)=> { e.preventDefault(); profilePhotoInput.click(); });
+    profilePhotoInput.addEventListener('change', (e)=> {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev)=> { profileAvatar.src = ev.target.result; };
+        reader.readAsDataURL(file);
       }
     });
+
+    // Charts
+    let luckChart, visitChart;
+    function drawCharts() {
+      if (luckChart || visitChart) return;
+      const luckCtx = document.getElementById('luckImpactChart').getContext('2d');
+      luckChart = new Chart(luckCtx, {
+        type: 'bar',
+        data: { labels: ['Kyoto','Wiltshire','Paris','Himalayas'], datasets: [{ label:'Luck Impact', data:[85,78,72,90], backgroundColor:['#A9FF68','#68D5FF','#C77DFF','#A9FF68'] }] },
+        options: { responsive:true, plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true, grid:{color:'#333'}, ticks:{color:'#E0E0E0'}}, x:{grid:{color:'#333'}, ticks:{color:'#E0E0E0'}} } }
+      });
+      const visitCtx = document.getElementById('visitTrendChart').getContext('2d');
+      visitChart = new Chart(visitCtx, {
+        type: 'line',
+        data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label:'Visits', data:[10,15,12,20,18,25], borderColor:'#68D5FF', backgroundColor:'rgba(104,213,255,0.2)', tension:0.4 }] },
+        options: { responsive:true, plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true, grid:{color:'#333'}, ticks:{color:'#E0E0E0'}}, x:{grid:{color:'#333'}, ticks:{color:'#E0E0E0'}} } }
+      });
+    }
+
+    // Report Modal
+    const modalEl = document.getElementById('report-modal');
+    const reportCancelBtn = document.getElementById('report-cancel');
+    const reportSubmitBtn = document.getElementById('report-submit');
+    const spotTitleEl = document.getElementById('report-spot-title');
+    const categoriesWrap = document.getElementById('report-categories');
+    const descriptionEl = document.getElementById('report-description');
+    const emailEl = document.getElementById('report-email');
+    const screenshotEl = document.getElementById('report-screenshot');
+    const ackEl = document.getElementById('report-ack');
+    const reportErr = document.getElementById('report-error');
+
+    let currentReport = { spotId: null, spotTitle: '' };
+    let selectedCategory = null;
+
+    function resetReportForm() {
+      selectedCategory = null;
+      descriptionEl.value = '';
+      emailEl.value = '';
+      screenshotEl.value = '';
+      ackEl.checked = false;
+      reportErr.classList.add('hidden');
+      reportErr.textContent = '';
+      categoriesWrap.querySelectorAll('.chip').forEach(c=> c.classList.remove('active'));
+    }
+
+    function openReportModal({ spotId, spotTitle }) {
+      currentReport.spotId = spotId;
+      currentReport.spotTitle = spotTitle;
+      spotTitleEl.textContent = `Reporting: ${spotTitle}`;
+      resetReportForm();
+      modalEl.classList.add('show');
+      modalEl.setAttribute('aria-hidden', 'false');
+    }
+    function closeReportModal() {
+      modalEl.classList.remove('show');
+      modalEl.setAttribute('aria-hidden', 'true');
+    }
+
+    categoriesWrap.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      categoriesWrap.querySelectorAll('.chip').forEach(c=> c.classList.remove('active'));
+      chip.classList.add('active');
+      selectedCategory = chip.getAttribute('data-value');
+    });
+
+    reportCancelBtn.addEventListener('click', (e)=> { e.preventDefault(); closeReportModal(); });
+    modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeReportModal(); });
+
+    async function sendReport(payload) {
+      await new Promise(res => setTimeout(res, 600));
+      return { ok: true };
+    }
+
+    reportSubmitBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      reportErr.classList.add('hidden');
+      reportErr.textContent = '';
+      if (!selectedCategory) {
+        reportErr.textContent = 'Please select a reason.';
+        reportErr.classList.remove('hidden');
+        return;
+      }
+      if (!ackEl.checked) {
+        reportErr.textContent = 'Please confirm the zero-tolerance acknowledgement.';
+        reportErr.classList.remove('hidden');
+        return;
+      }
+      const payload = {
+        spotId: currentReport.spotId,
+        spotTitle: currentReport.spotTitle,
+        category: selectedCategory,
+        description: descriptionEl.value.trim(),
+        email: emailEl.value.trim(),
+        screenshotUrl: screenshotEl.value.trim(),
+        userAgent: navigator.userAgent,
+        timestamp: new Date().toISOString()
+      };
+      reportSubmitBtn.disabled = true;
+      reportSubmitBtn.innerHTML = '<span class="opacity-80"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Sending...</span>';
+      try {
+        const res = await sendReport(payload);
+        if (res && res.ok) {
+          toast('Report submitted. Thank you.');
+          closeReportModal();
+        } else {
+          throw new Error('Failed to submit');
+        }
+      } catch (err) {
+        reportErr.textContent = 'Could not submit the report. Please try again.';
+        reportErr.classList.remove('hidden');
+      } finally {
+        reportSubmitBtn.disabled = false;
+        reportSubmitBtn.innerHTML = 'Submit Report';
+      }
+    });
+
+    // EULA modal logic (no close/decline)
+    const eulaModal = document.getElementById('eula-modal');
+    const eulaAccept = document.getElementById('eula-accept');
+    const eulaAck = document.getElementById('eula-ack');
+    const eulaErr = document.getElementById('eula-error');
+
+    function showEula() { eulaModal.classList.add('show'); eulaModal.setAttribute('aria-hidden', 'false'); }
+    function hideEula() { eulaModal.classList.remove('show'); eulaModal.setAttribute('aria-hidden', 'true'); }
+
+    const eulaAccepted = !!store.get('eula_accepted', false);
+    if (!eulaAccepted) showEula();
+
+    eulaAccept.addEventListener('click', () => {
+      eulaErr.classList.add('hidden');
+      eulaErr.textContent = '';
+      if (!eulaAck.checked) {
+        eulaErr.textContent = 'Please check the box to accept the EULA.';
+        eulaErr.classList.remove('hidden');
+        return;
+      }
+      store.set('eula_accepted', true);
+      hideEula();
+      toast('Terms accepted.');
+    });
+  });
 </script>
 
 
